@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt Improvement Lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Prompt Improvement Lab</h1>
+  <p class="subtitle">Rewrite weak prompts. Compare zero-shot, one-shot, and few-shot results. Build a before-and-after portfolio.</p>
+</header>
+
+<main>
+
+  <!-- STEP 1: REWRITE -->
+  <section class="card" id="rewrite-section">
+    <h2><span class="step">1</span> Rewrite the prompt</h2>
+
+    <label for="weak-prompt">Weak prompt (before)</label>
+    <textarea id="weak-prompt" rows="3" placeholder="e.g. Write something about dogs"></textarea>
+
+    <div class="grid-2">
+      <div>
+        <label for="role">Role</label>
+        <input id="role" type="text" placeholder="e.g. You are an experienced veterinarian">
+      </div>
+      <div>
+        <label for="context">Context</label>
+        <input id="context" type="text" placeholder="e.g. Writing for new dog owners with no prior pet experience">
+      </div>
+    </div>
+
+    <label for="constraints">Constraints</label>
+    <textarea id="constraints" rows="2" placeholder="e.g. Under 200 words. No jargon. Friendly tone."></textarea>
+
+    <label for="examples">Examples (one per line — used for one-shot / few-shot)</label>
+    <textarea id="examples" rows="3" placeholder="e.g. Q: What food is toxic to dogs? A: Chocolate, grapes, onions, and xylitol are toxic to dogs."></textarea>
+
+    <label for="output-format">Output format</label>
+    <input id="output-format" type="text" placeholder="e.g. A bulleted list with a one-line summary at the top">
+
+    <button id="generate-btn" type="button">Generate improved prompt →</button>
+
+    <div id="improved-wrap" class="hidden">
+      <label for="improved-prompt">Improved prompt (after)</label>
+      <textarea id="improved-prompt" rows="8" readonly></textarea>
+      <button id="copy-improved" type="button" class="secondary">Copy</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: COMPARE -->
+  <section class="card" id="compare-section">
+    <h2><span class="step">2</span> Compare zero-shot, one-shot, and few-shot</h2>
+    <p class="hint">Run each prompt variant manually in your LLM of choice (e.g. claude.ai), then paste the output below.</p>
+
+    <div class="grid-3">
+      <div class="shot-col">
+        <h3>Zero-shot</h3>
+        <label>Prompt used</label>
+        <textarea class="shot-prompt" data-shot="zero" rows="4"></textarea>
+        <button type="button" class="secondary run-btn" data-shot="zero">Generate with Claude</button>
+        <label>Output received</label>
+        <textarea class="shot-output" data-shot="zero" rows="6" placeholder="Paste the model's response here, or click Generate"></textarea>
+      </div>
+      <div class="shot-col">
+        <h3>One-shot</h3>
+        <label>Prompt used</label>
+        <textarea class="shot-prompt" data-shot="one" rows="4"></textarea>
+        <button type="button" class="secondary run-btn" data-shot="one">Generate with Claude</button>
+        <label>Output received</label>
+        <textarea class="shot-output" data-shot="one" rows="6" placeholder="Paste the model's response here, or click Generate"></textarea>
+      </div>
+      <div class="shot-col">
+        <h3>Few-shot</h3>
+        <label>Prompt used</label>
+        <textarea class="shot-prompt" data-shot="few" rows="4"></textarea>
+        <button type="button" class="secondary run-btn" data-shot="few">Generate with Claude</button>
+        <label>Output received</label>
+        <textarea class="shot-output" data-shot="few" rows="6" placeholder="Paste the model's response here, or click Generate"></textarea>
+      </div>
+    </div>
+
+    <div class="shot-controls">
+      <button id="prefill-btn" type="button" class="secondary">Pre-fill prompts from Step 1</button>
+      <button id="run-all-btn" type="button" class="secondary">Generate all three with Claude</button>
+    </div>
+    <p id="run-status" class="hint"></p>
+
+    <label for="notes">Notes — what changed, what got better or worse?</label>
+    <textarea id="notes" rows="3" placeholder="e.g. Few-shot output matched the requested format exactly; zero-shot ignored the word limit."></textarea>
+  </section>
+
+  <!-- STEP 3: PORTFOLIO -->
+  <section class="card" id="portfolio-section">
+    <h2><span class="step">3</span> Portfolio</h2>
+    <div class="portfolio-actions">
+      <button id="save-entry-btn" type="button">Save this entry to portfolio</button>
+      <button id="export-btn" type="button" class="secondary">Export portfolio (Markdown)</button>
+      <button id="clear-form-btn" type="button" class="ghost">Clear form</button>
+    </div>
+
+    <div id="entries-list"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Everything is stored locally in your browser (localStorage). Nothing is sent anywhere.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

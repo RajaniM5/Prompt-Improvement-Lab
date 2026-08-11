@@ -1,0 +1,27 @@
+{
+  "name": "prompt-improvement-lab",
+  "version": "1.0.0",
+  "description": "A small browser tool for practicing prompt engineering: rewrite a weak prompt into a structured one (role, context, constraints, examples, output format), compare how it performs zero-shot vs. one-shot vs. few-shot, and build up a before-and-after portfolio.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RajaniM5/Prompt-Improvement-Lab.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/RajaniM5/Prompt-Improvement-Lab/issues"
+  },
+  "homepage": "https://github.com/RajaniM5/Prompt-Improvement-Lab#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.116.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  }
+}
